@@ -2,7 +2,7 @@ import 'package:collection/collection.dart' show IterableExtension;
 import 'package:country_code_picker/src/misc/country_localizations.dart';
 import 'package:country_code_picker/src/misc/eng_localization.dart';
 import 'package:country_code_picker/src/model/country_codes.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 mixin ToAlias {}
 
@@ -23,12 +23,7 @@ class CountryCode {
   /// the dial code (+39,+93..)
   final String? dialCode;
 
-  CountryCode({
-    this.name,
-    this.flagUri,
-    this.code,
-    this.dialCode,
-  });
+  CountryCode({this.name, this.flagUri, this.code, this.dialCode});
 
   @Deprecated('Use `fromCountryCode` instead.')
   factory CountryCode.fromCode(String isoCode) {

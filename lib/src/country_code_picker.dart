@@ -6,7 +6,7 @@ import 'package:country_code_picker/src/misc/picker_platform.dart';
 import 'package:country_code_picker/src/model/country_code.dart';
 import 'package:country_code_picker/src/model/country_codes.dart';
 import 'package:country_code_picker/src/ui/selection_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 export 'model/country_code.dart';
@@ -127,29 +127,33 @@ class CountryCodePicker extends StatefulWidget {
       vertical: 10.0,
     ),
     Key? key,
-  })  : dialogInsetPadding = dialogInsetPadding,
-        super(key: key);
+  }) : dialogInsetPadding = dialogInsetPadding,
+       super(key: key);
 
   @override
   State<StatefulWidget> createState() {
     EngLocalization.load();
     List<Map<String, String>> jsonList = countryList;
 
-    List<CountryCode> elements =
-        jsonList.map((json) => CountryCode.fromJson(json)).toList();
+    List<CountryCode> elements = jsonList
+        .map((json) => CountryCode.fromJson(json))
+        .toList();
 
     if (comparator != null) {
       elements.sort(comparator);
     }
 
     if (countryFilter != null && countryFilter!.isNotEmpty) {
-      final uppercaseCustomList =
-          countryFilter!.map((c) => c.toUpperCase()).toList();
+      final uppercaseCustomList = countryFilter!
+          .map((c) => c.toUpperCase())
+          .toList();
       elements = elements
-          .where((c) =>
-              uppercaseCustomList.contains(c.code) ||
-              uppercaseCustomList.contains(c.name) ||
-              uppercaseCustomList.contains(c.dialCode))
+          .where(
+            (c) =>
+                uppercaseCustomList.contains(c.code) ||
+                uppercaseCustomList.contains(c.name) ||
+                uppercaseCustomList.contains(c.dialCode),
+          )
           .toList();
     }
 
@@ -174,8 +178,9 @@ class CountryCodePickerState extends State<CountryCodePicker> {
       );
     else {
       _widget = TextButton(
-        onPressed:
-            widget.enabled ? () => showCountryCodePickerDialog(context) : null,
+        onPressed: widget.enabled
+            ? () => showCountryCodePickerDialog(context)
+            : null,
         child: Padding(
           padding: widget.padding,
           child: Flex(
@@ -210,7 +215,8 @@ class CountryCodePickerState extends State<CountryCodePicker> {
                     widget.showOnlyCountryWhenClosed
                         ? selectedItem!.toCountryStringOnly()
                         : selectedItem.toString(),
-                    style: widget.textStyle ??
+                    style:
+                        widget.textStyle ??
                         Theme.of(context).textTheme.labelLarge,
                     overflow: widget.textOverflow,
                   ),
@@ -220,14 +226,15 @@ class CountryCodePickerState extends State<CountryCodePicker> {
                   flex: widget.alignLeft ? 0 : 1,
                   fit: widget.alignLeft ? FlexFit.tight : FlexFit.loose,
                   child: Padding(
-                      padding: widget.alignLeft
-                          ? const EdgeInsets.only(right: 16.0, left: 8.0)
-                          : const EdgeInsets.only(right: 16.0),
-                      child: Icon(
-                        Icons.arrow_drop_down,
-                        color: Colors.grey,
-                        size: widget.flagWidth,
-                      )),
+                    padding: widget.alignLeft
+                        ? const EdgeInsets.only(right: 16.0, left: 8.0)
+                        : const EdgeInsets.only(right: 16.0),
+                    child: Icon(
+                      Icons.arrow_drop_down,
+                      color: Colors.grey,
+                      size: widget.flagWidth,
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -272,30 +279,26 @@ class CountryCodePickerState extends State<CountryCodePicker> {
             ? showGeneralDialog(context)
             : showMaterialModalBottomSheet(
                 barrierColor:
-                    widget.barrierColor ?? Colors.grey.withOpacity(0.5),
+                    widget.barrierColor ?? Colors.grey.withValues(alpha: 0.5),
                 backgroundColor: widget.backgroundColor ?? Colors.transparent,
                 context: context,
-                builder: (context) => Center(
-                  child: _selectionDialog(),
-                ),
+                builder: (context) => Center(child: _selectionDialog()),
               ))
-        .then(
-      (e) {
-        if (e != null) {
-          setState(() {
-            selectedItem = e;
-          });
+        .then((e) {
+          if (e != null) {
+            setState(() {
+              selectedItem = e;
+            });
 
-          _publishSelection(e);
-        }
-      },
-    );
+            _publishSelection(e);
+          }
+        });
   }
 
   Future<dynamic> showGeneralDialog(BuildContext context) async {
-    final barrier = widget.barrierColor ?? Colors.grey.withOpacity(0.5);
-    final dialogBuilder =
-        (context) => _generalDialogWrapper(child: _selectionDialog());
+    final barrier = widget.barrierColor ?? Colors.grey.withValues(alpha: 0.5);
+    final dialogBuilder = (context) =>
+        _generalDialogWrapper(child: _selectionDialog());
     if (PickerPlatform.isWebMobile) {
       await _hideKeyboard();
       return showMaterialDialog(
@@ -315,36 +318,37 @@ class CountryCodePickerState extends State<CountryCodePicker> {
   CountryCode _calculateInitialSelection() {
     if (widget.initialSelection != null)
       return elements.firstWhere(
-          (e) =>
-              (e.code!.toUpperCase() ==
-                  widget.initialSelection!.toUpperCase()) ||
-              (e.dialCode == widget.initialSelection) ||
-              (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()),
-          orElse: () => elements[0]);
+        (e) =>
+            (e.code!.toUpperCase() == widget.initialSelection!.toUpperCase()) ||
+            (e.dialCode == widget.initialSelection) ||
+            (e.name!.toUpperCase() == widget.initialSelection!.toUpperCase()),
+        orElse: () => elements[0],
+      );
     else {
       return elements[0];
     }
   }
 
   List<CountryCode> _calculateFavourites() => elements
-      .where((e) =>
-          widget.favorite.firstWhereOrNull((f) =>
-              e.code!.toUpperCase() == f.toUpperCase() ||
-              e.dialCode == f ||
-              e.name!.toUpperCase() == f.toUpperCase()) !=
-          null)
+      .where(
+        (e) =>
+            widget.favorite.firstWhereOrNull(
+              (f) =>
+                  e.code!.toUpperCase() == f.toUpperCase() ||
+                  e.dialCode == f ||
+                  e.name!.toUpperCase() == f.toUpperCase(),
+            ) !=
+            null,
+      )
       .toList();
 
   Widget _generalDialogWrapper({required Widget child}) => Center(
-        child: Container(
-          padding: widget.dialogInsetPadding,
-          constraints: BoxConstraints(maxHeight: 600, maxWidth: 400),
-          child: Material(
-            color: Colors.transparent,
-            child: child,
-          ),
-        ),
-      );
+    child: Container(
+      padding: widget.dialogInsetPadding,
+      constraints: BoxConstraints(maxHeight: 600, maxWidth: 400),
+      child: Material(color: Colors.transparent, child: child),
+    ),
+  );
 
   Future<void> _hideKeyboard() async {
     try {
@@ -354,26 +358,26 @@ class CountryCodePickerState extends State<CountryCodePicker> {
   }
 
   Widget _selectionDialog() => SelectionDialog(
-        elements,
-        favoriteElements,
-        showCountryOnly: widget.showCountryOnly,
-        emptySearchBuilder: widget.emptySearchBuilder,
-        searchDecoration: widget.searchDecoration,
-        searchStyle: widget.searchStyle,
-        textStyle: widget.dialogTextStyle,
-        boxDecoration: widget.boxDecoration,
-        showFlag: widget.showFlagDialog != null
-            ? widget.showFlagDialog
-            : widget.showFlag,
-        flagWidth: widget.flagWidth,
-        size: widget.dialogSize,
-        backgroundColor: widget.dialogBackgroundColor,
-        barrierColor: widget.barrierColor,
-        hideSearch: widget.hideSearch,
-        closeIcon: widget.closeIcon,
-        closeButtonSemanticLabel: widget.closeButtonSemanticLabel,
-        flagDecoration: widget.flagDecoration,
-      );
+    elements,
+    favoriteElements,
+    showCountryOnly: widget.showCountryOnly,
+    emptySearchBuilder: widget.emptySearchBuilder,
+    searchDecoration: widget.searchDecoration,
+    searchStyle: widget.searchStyle,
+    textStyle: widget.dialogTextStyle,
+    boxDecoration: widget.boxDecoration,
+    showFlag: widget.showFlagDialog != null
+        ? widget.showFlagDialog
+        : widget.showFlag,
+    flagWidth: widget.flagWidth,
+    size: widget.dialogSize,
+    backgroundColor: widget.dialogBackgroundColor,
+    barrierColor: widget.barrierColor,
+    hideSearch: widget.hideSearch,
+    closeIcon: widget.closeIcon,
+    closeButtonSemanticLabel: widget.closeButtonSemanticLabel,
+    flagDecoration: widget.flagDecoration,
+  );
 
   void _publishSelection(CountryCode e) => widget.onChanged?.call(e);
 

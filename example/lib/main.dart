@@ -1,7 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(MyApp());
 
@@ -91,7 +92,7 @@ class _MyAppState extends State<MyApp> {
         Locale("ur"),
         Locale("uz"),
         Locale("vi"),
-        Locale("zh")
+        Locale("zh"),
       ],
       localizationsDelegates: [
         CountryLocalizations.delegate,
@@ -99,9 +100,7 @@ class _MyAppState extends State<MyApp> {
         GlobalWidgetsLocalizations.delegate,
       ],
       home: new Scaffold(
-        appBar: new AppBar(
-          title: const Text('CountryPicker Example'),
-        ),
+        appBar: new AppBar(title: const Text('CountryPicker Example')),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -116,7 +115,8 @@ class _MyAppState extends State<MyApp> {
                 comparator: (a, b) => (b.name ?? '').compareTo(a.name ?? ''),
                 //Get the country information relevant to the initial selection
                 onInit: (code) => print(
-                    "on init ${code?.name} ${code?.dialCode} ${code?.name}"),
+                  "on init ${code?.name} ${code?.dialCode} ${code?.name}",
+                ),
                 closeButtonSemanticLabel: closeButtonSemanticLabel,
               ),
               CountryCodePicker(
