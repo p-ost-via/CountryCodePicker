@@ -1,3 +1,9 @@
+## 4.0.0
+
+- Upgrade to Flutter 3.50 and Dart 3.14; the package now requires Dart `^3.14.0` and Flutter `^3.50.0`
+- Use `material_ui` and `cupertino_ui` instead of the Flutter Material and Cupertino libraries
+- Replace deprecated `withOpacity` calls with `withValues`
+
 ## 2.0.3
 
 - fixed dialog showing on mobile web

@@ -1,17 +1,19 @@
 name: country_code_picker
 description: A flutter package for showing a country code selector. In addition it gives the possibility to select a list of favorites countries, as well as to search using a simple searchbox
-version: 3.1.1
+version: 4.0.0
 homepage: https://github.com/p-ost-via/CountryCodePicker
 
 environment:
-  sdk: '>=3.0.2 <4.0.0'
+  sdk: ^3.14.0
+  flutter: ^3.50.0
 
 dependencies:
   flutter:
     sdk: flutter
-
+  cupertino_ui: any
+  material_ui: any
   modal_bottom_sheet: ^3.0.0-pre
-  collection: ^1.16.0
+  collection: ^1.19.1
 
 flutter:
   assets:

@@ -6,8 +6,9 @@ class EngLocalization {
   static Map<String, String>? data;
 
   static Future<void> load() async {
-    String jsonString = await rootBundle
-        .loadString('packages/country_code_picker/i18n/en.json');
+    String jsonString = await rootBundle.loadString(
+      'packages/country_code_picker/i18n/en.json',
+    );
     Map<String, dynamic> jsonMap = json.decode(jsonString);
 
     data = jsonMap.map((key, value) {
